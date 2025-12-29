@@ -1,0 +1,14 @@
+services:
+  type: web
+  name: wild-scan-api
+  env: python
+  buildCommand: pip install -r requirements.txt
+  startCommand: python api_server_enhanced.py
+  plan: free
+  envVars:
+    - key: FLASK_ENV
+      value: production
+    - key: PORT
+      value: 10000
+  healthCheckPath: /health
+  autoDeploy: true
